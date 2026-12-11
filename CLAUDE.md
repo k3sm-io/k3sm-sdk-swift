@@ -68,7 +68,7 @@ hack/ci.sh      # the full gate
 - Every `.swift` file starts with the Apache-2.0 header in `hack/boilerplate/boilerplate.swift.txt`
   (after the tools-version line in `Package.swift`); `hack/verify-boilerplate.sh` checks it. Shell
   files carry the two-line `Copyright` and `SPDX-License-Identifier` comment.
-- Workflows under `.github/workflows/` stay fully commented out; `ci.sh` checks it.
+- No file may exist under `.github/workflows/`; `ci.sh` checks it.
 
 ## Commits
 Conventional Commits per `CONTRIBUTING.md`. Scopes are the target directories, lowercased

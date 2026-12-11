@@ -174,7 +174,7 @@ hack/ci.sh --version-check # only the version constants against a release tag on
 
 The full gate checks that the package declares no dependencies, builds, runs the
 tests, builds a consumer package that pins this checkout by revision, runs
-shellcheck, checks the license headers and that the workflows are dormant, runs
+shellcheck, checks the license headers and that no workflow files exist, runs
 the supply-chain check and the version check, runs the tests under the address,
 undefined-behavior and thread sanitizers, and then the NodeBudget, page reader
 and notifier stages.
