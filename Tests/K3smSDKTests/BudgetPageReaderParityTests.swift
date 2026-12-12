@@ -314,10 +314,32 @@ private func put(_ base: UnsafeMutableRawPointer, _ offset: Int, _ value: UInt64
         let dir = try parityTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = dir.appendingPathComponent("budget.v1.page").path
-        try FileManager.default.copyItem(atPath: parityFixture("darwin.v1.page"), toPath: file)
+        // Bytes only: a copyItem would carry the fixture's ACLs and xattrs too.
+        try Data(contentsOf: URL(fileURLWithPath: parityFixture("darwin.v1.page")))
+            .write(to: URL(fileURLWithPath: file))
+        try clearACL(file)
 
         try #require(chmod(file, 0) == 0, "chmod errno \(errno)")
         defer { _ = chmod(file, 0o600) }
+        #expect(throws: BudgetError.notFound(errno: EACCES)) { try BudgetPage.open(path: file) }
+    }
+
+    /// The EACCES case holds on a file that carried an allow-read ACL for the
+    /// current user, as a checkout's fixtures can: with the ACL the mode 000
+    /// file still opens, and once the ACL is cleared the open is refused.
+    @Test(.enabled(if: geteuid() != 0, "needs a non-root user"))
+    func openCarriesEaccesAfterClearingAllowACL() throws {
+        let dir = try parityTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = dir.appendingPathComponent("budget.v1.page").path
+        try Data(contentsOf: URL(fileURLWithPath: parityFixture("darwin.v1.page")))
+            .write(to: URL(fileURLWithPath: file))
+        try addAllowReadACL(file)
+        try #require(chmod(file, 0) == 0, "chmod errno \(errno)")
+        defer { _ = chmod(file, 0o600) }
+        _ = try BudgetPage.open(path: file)
+
+        try clearACL(file)
         #expect(throws: BudgetError.notFound(errno: EACCES)) { try BudgetPage.open(path: file) }
     }
 }
