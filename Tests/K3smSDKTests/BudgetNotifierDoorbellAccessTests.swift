@@ -36,6 +36,7 @@ func unreadableDoorbellThrowsNotFoundWithEACCES() throws {
     }
     let bell = dir + "/budget.bell"
     #expect(FileManager.default.createFile(atPath: bell, contents: Data([0])))
+    try clearACL(bell)
     #expect(chmod(bell, 0o000) == 0)
     let page = try BudgetPage.open(path: pageFixture)
     #expect(throws: BudgetError.notFound(errno: EACCES)) {
