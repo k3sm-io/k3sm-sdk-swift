@@ -18,7 +18,7 @@
 #      by .package(url: "file://...", revision: "<sha>") and imports K3smSDK
 #   4. shellcheck over every hack/**/*.sh, except files under a testdata directory
 #   5. every .swift file carries the Apache-2.0 header
-#   6. no file exists under .github/workflows/ (no CI on GitHub, see CLAUDE.md)
+#   6. no file exists under .github/workflows/ (no CI on GitHub)
 #   7. the dependency supply-chain check: its self-test, then the live tree
 #   8. the version constants against a v* tag on HEAD (hack/verify-version.sh,
 #      after its self-test, hack/verify-version-selftest.sh)
