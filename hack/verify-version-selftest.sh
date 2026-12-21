@@ -5,7 +5,7 @@
 # verify-version-selftest.sh -- hack/verify-version.sh passes a consistent tree
 # and fails, with its own message, on each mismatch it checks. Each case is a
 # fake tree under mktemp (removed on every exit) holding a copy of the script,
-# a Version.swift, a README.md and a CLAUDE.md; the tag cases add a throwaway
+# a Version.swift and a README.md; the tag cases add a throwaway
 # git repository with local identity and no global or system config.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -29,7 +29,6 @@ mk() {
 	} >"$d/Sources/K3smSDK/Version.swift"
 	printf '    .package(url: "https://example.invalid/sdk.git", revision: "%s"), // %s\n' \
 		"$sha" "${6:-v1.2.3}" >"$d/README.md"
-	printf 'A consumer pins .package(url:, revision: "<40-hex sha>") // vX.Y.Z.\n' >"$d/CLAUDE.md"
 }
 
 # tag <dir> <tag>: make the tree a git repo whose HEAD carries <tag>.
